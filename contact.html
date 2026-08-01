@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Contact Us</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    header, footer {
+      background-color: #081b33;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+    }
+
+    main {
+      flex: 1;
+      background-image: url('images/contact-background.jpg'); /* Make sure this image exists */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+    }
+
+    .content-box {
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .content-box h2 {
+      margin-top: 0;
+      color: #007bff;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    .contact-form button {
+      padding: 12px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .contact-form button:hover {
+      background-color: #0056b3;
+    }
+
+    #status {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Contact Us</h1>
+    <nav>
+      <a href="index.html" style="color:white; text-decoration: underline;">Home</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="content-box">
+      <h2>Have questions or suggestions?</h2>
+      <p>We’d love to hear from you! Fill in the form or reach out through the details below.</p>
+
+      <form id="contactForm" class="contact-form">
+        <input type="text" id="name" name="name" placeholder="Your Name" required />
+        <input type="email" id="email" name="email" placeholder="Your Email" required />
+        <textarea id="message" name="message" placeholder="Your Message" rows="5" required></textarea>
+        <button type="submit">Submit</button>
+      </form>
+
+      <p id="status"></p>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 SkillEd Connect</p>
+  </footer>
+
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+      const status = document.getElementById("status");
+
+      status.textContent = "Sending...";
+      status.style.color = "#333";
+
+      try {
+        const response = await fetch("http://127.0.0.1:8000/submit-contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, message })
+        });
+
+        if (!response.ok) throw new Error("Submission failed");
+
+        status.textContent = "✅ Message sent successfully!";
+        status.style.color = "green";
+        document.getElementById("contactForm").reset();
+      } catch (err) {
+        status.textContent = "❌ Error: " + err.message;
+        status.style.color = "red";
+      }
+    });
+  </script>
+
+</body>
+</html>

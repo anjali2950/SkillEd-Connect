@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Panel - Contact Messages</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+      background: linear-gradient(to bottom right, #f3c6f1, #c6e4f3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .message-box {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      padding: 30px;
+      width: 90%;
+      max-width: 700px;
+    }
+
+    .message-box h2 {
+      text-align: center;
+      color: #007bff;
+      margin-bottom: 20px;
+    }
+
+    .message-container {
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .message-container ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    .message-container li {
+      margin-bottom: 20px;
+      padding: 15px;
+      background-color: #f1f9ff;
+      border-left: 5px solid #007bff;
+      border-radius: 6px;
+    }
+
+    .message-container strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    footer {
+      text-align: center;
+      background-color: #021c39;
+      color: white;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Admin Panel - Contact Messages</h1>
+    <nav>
+      <a href="index.html">Home</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="message-box">
+      <h2>Submitted Messages</h2>
+      <div id="messageBox" class="message-container">Loading...</div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 SkillEd Connect</p>
+  </footer>
+
+  <script>
+    window.onload = async function fetchMessages() {
+      const messageBox = document.getElementById("messageBox");
+      messageBox.innerHTML = "Loading...";
+
+      try {
+        const response = await fetch("http://127.0.0.1:8000/get-messages");
+        if (!response.ok) throw new Error("Failed to fetch messages");
+
+        const data = await response.json();
+
+        if (data.length === 0) {
+          messageBox.innerHTML = "<p>No messages submitted yet.</p>";
+          return;
+        }
+
+        let html = "<ul>";
+        data.forEach(msg => {
+          html += `
+            <li>
+              <strong>Name:</strong> ${msg.name}<br>
+              <strong>Email:</strong> ${msg.email}<br>
+              <strong>Message:</strong> ${msg.message}
+            </li>
+          `;
+        });
+        html += "</ul>";
+        messageBox.innerHTML = html;
+
+      } catch (err) {
+        messageBox.innerHTML = `<p style="color:red;">❌ ${err.message}</p>`;
+      }
+    };
+  </script>
+
+</body>
+</html>

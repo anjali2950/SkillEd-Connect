@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SkillEd Connect - Home</title>
+  <style>
+    /* Reset and Layout */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background-color: #081b33;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    header h1 {
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    /* Main with Background Image */
+    .home-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image: url('images/background.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      padding: 60px 20px;
+    }
+
+    /* Content Box */
+    .content-box {
+      background-color: rgba(255, 255, 255, 0.85);
+      padding: 40px;
+      border-radius: 12px;
+      max-width: 1000px;
+      text-align: center;
+    }
+
+    .content-box h2 {
+      margin-bottom: 10px;
+    }
+
+    /* Icon Section */
+    .icon-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .icon-box {
+      text-align: center;
+      width: 150px;
+      text-decoration: none;
+      color: #000;
+    }
+
+    .icon-box img {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      transition: transform 0.3s;
+    }
+
+    .icon-box:hover img {
+      transform: scale(1.1);
+    }
+
+    .icon-box p {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #081b33;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+
+    /* Responsive */
+    @media screen and (max-width: 768px) {
+      .icon-box {
+        width: 100px;
+      }
+
+      .icon-box img {
+        width: 80px;
+        height: 80px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SkillEd Connect</h1>
+    <nav>
+      <a href="index.html">Home</a>
+    </nav>
+  </header>
+
+  <main class="home-main">
+    <div class="content-box">
+      <h2>Welcome to SkillEd Connect</h2>
+      <p>Your one-stop platform for education, skills, and career guidance.</p>
+
+      <div class="icon-section">
+        <a href="elearning.html" class="icon-box">
+          <img src="images/elearning-icon.png" alt="E-Learning">
+          <p>E-Learning</p>
+        </a>
+        <a href="skills.html" class="icon-box">
+          <img src="images/skills-icon.png" alt="Skill Development">
+          <p>Skill Development</p>
+        </a>
+        <a href="career.html" class="icon-box">
+          <img src="images/career-icon.png" alt="Career Schemes">
+          <p>Career & Schemes</p>
+        </a>
+        <a href="guidance.html" class="icon-box">
+          <img src="images/guidance-icon.png" alt="Career Guidance">
+          <p>Career Guidance</p>
+        </a>
+	<a href="ngo.html" class="icon-box">
+  	   <img src="images/ngo-icon.png" alt="NGO Support">
+  	   <p>NGO Support</p>
+	</a>
+        <a href="contact.html" class="icon-box">
+          <img src="images/contact-icon.png" alt="Contact">
+          <p>Contact</p>
+
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 SkillEd Connect</p>
+  </footer>
+</body>
+</html>

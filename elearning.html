@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>E-Learning Resources - SkillEd Connect</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+    }
+
+    header {
+      background-color: #081b33;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      color: white;
+      margin: 0;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+
+    main {
+      flex: 1;
+      background-image: url('images/elearning-background.jpg'); /* Make sure this path is correct */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      min-height: 90vh;
+    }
+
+    .content-box {
+      background-color: rgba(255, 255, 255, 0.85); /* Transparent white */
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      max-width: 700px;
+      width: 100%;
+    }
+
+    h2 {
+      margin-bottom: 30px;
+      color: #081b33;
+    }
+
+    .button-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .category-button {
+      padding: 15px 30px;
+      font-size: 16px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background-color 0.3s;
+    }
+
+    .category-button:hover {
+      background-color: #0056b3;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background-color: #081b33;
+      color: #ffffff;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>SkillEd Connect</h1>
+    <nav>
+      <a href="index.html">Home</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="content-box">
+      <h2>Select E-Learning Category</h2>
+
+      <div class="button-section">
+        <a href="general-elearning.html" class="category-button">🎓 General E-Learning</a>
+        <a href="programming.html" class="category-button">🧠 Programming & Data Science</a>
+        <a href="academic.html" class="category-button">📚 Academic Curriculum</a>
+        <a href="upskilling.html" class="category-button">💼 Career & Upskilling</a>
+        <a href="creative.html" class="category-button">🎨 Creative Skills</a>
+        <a href="health.html" class="category-button">🧘 Personal Development</a>
+        <a href="internship.html" class="category-button">📑 Job & Internships</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 SkillEd Connect</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Education NGOs Near You</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(to bottom right, #E0F7FA, #4DD0E1);
+    }
+
+    header, footer {
+      background-color: #081b33;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #081b33;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      font-size: 16px;
+      width: 250px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-bottom: 15px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 16px;
+      color: #081b33;
+    }
+
+    .map-link {
+      display: inline-block;
+      margin-top: 10px;
+      color: #007bff;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Find Education NGOs</h1>
+    <nav><a href="index.html">← Home</a></nav>
+  </header>
+
+  <main>
+    <h2>Search for NGOs by Your Area PIN Code</h2>
+    <input type="text" id="pinInput" placeholder="Enter your PIN code" />
+    <br />
+    <button onclick="searchNGO()">Search</button>
+
+    <div id="result"></div>
+  </main>
+
+  <footer>
+    &copy; 2025 SkillEd Connect
+  </footer>
+
+  <!-- Link to the separate JavaScript file -->
+  <script src="ngo.js"></script>
+</body>
+</html>
